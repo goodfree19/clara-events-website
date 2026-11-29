@@ -1,0 +1,26 @@
+.contact-layout { display: grid; grid-template-columns: minmax(0, .64fr) minmax(0, 1.36fr); align-items: start; gap: clamp(1.5rem, 6.4vw, 6rem); }
+.contact-aside { padding-block-start: .75rem; }
+.contact-aside h2, .inquiry-form h2 { font-size: var(--subheading); }
+.contact-aside p { margin-block: .75rem .45rem; color: var(--ink-soft); max-inline-size: 25rem; }
+.contact-aside .text-link { display: flex; inline-size: fit-content; }
+.contact-faq { margin-block-start: 1.5rem; border-block-start: 1px solid var(--line); padding-block-start: 1.5rem; }
+.contact-faq h3 { font-size: 1.85rem; }
+.inquiry-form { background: var(--tint); padding: clamp(1.25rem, 3.5vw, 3rem); }
+.inquiry-form h2 { margin-block-end: 1.6rem; }
+.form-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.field--wide { grid-column: 1 / -1; }
+.field label { display: block; margin-block-end: .3rem; font-weight: 600; }
+.field :is(input, textarea) { display: block; inline-size: 100%; min-inline-size: 0; min-block-size: 3rem; padding: .55rem .65rem; border: 1px solid var(--taupe); border-radius: 0; background: var(--surface); color: var(--charcoal); font-size: 1rem; }
+.field textarea { resize: vertical; }
+.field input::placeholder { color: var(--ink-soft); }
+.field [aria-invalid="true"] { border-color: var(--error); }
+.field-error { margin-block-start: .25rem; color: var(--error); font-size: var(--small); }
+.form-note { margin-block: 1rem; font-size: var(--small); color: var(--ink-soft); }
+.form-status:not(:empty) { margin-block-start: .8rem; padding: .65rem .85rem; border-inline-start: 3px solid currentColor; }
+.form-status[data-state="error"] { color: var(--error); }
+.form-status[data-state="success"] { color: var(--olive); }
+.inquiry-form button:disabled { opacity: .75; cursor: wait; }
+
+@media (max-width: 47.999rem) {
+  .contact-layout, .form-fields { grid-template-columns: minmax(0, 1fr); }
+}
