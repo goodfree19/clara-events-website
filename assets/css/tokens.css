@@ -1,16 +1,16 @@
 @font-face {
-  font-family: "Bodoni Moda";
-  src: url("../fonts/bodoni-moda-normal.ttf") format("truetype");
+  font-family: "Cormorant Garamond";
+  src: url("../fonts/cormorant-normal.woff2") format("woff2");
   font-style: normal;
-  font-weight: 400 900;
+  font-weight: 300 700;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Bodoni Moda";
-  src: url("../fonts/bodoni-moda-italic.ttf") format("truetype");
+  font-family: "Cormorant Garamond";
+  src: url("../fonts/cormorant-italic.woff2") format("woff2");
   font-style: italic;
-  font-weight: 400 900;
+  font-weight: 300 700;
   font-display: swap;
 }
 
@@ -38,7 +38,7 @@
   --surface: #fffcf8;
   --error: #8d2b23;
   --focus: #8a4a15;
-  --font-display: "Bodoni Moda", "Times New Roman", serif;
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
   --font-body: "DM Sans", system-ui, sans-serif;
   --title: clamp(3.25rem, 2.35rem + 4.25vw, 6.4rem);
   --heading: clamp(2.625rem, 1.9rem + 3vw, 4.75rem);
