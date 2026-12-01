@@ -8,7 +8,7 @@ a { color: inherit; text-underline-offset: .22em; }
 button, input, textarea { font: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
-h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 500; line-height: .98; letter-spacing: -.03em; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 500; line-height: 1.03; letter-spacing: -.018em; }
 h1 { font-size: var(--title); }
 h2 { font-size: var(--heading); }
 h3 { font-size: var(--subheading); }
@@ -19,14 +19,14 @@ h1 em, h2 em { font-weight: inherit; }
 .section { padding-block: var(--section); }
 .section--after-intro { padding-block-start: 0; }
 .tinted { background: var(--tint); }
-.eyebrow { color: var(--gold-ink); font-size: .8125rem; font-weight: 700; letter-spacing: .19em; line-height: 1.4; text-transform: uppercase; }
+.eyebrow { color: var(--gold-ink); font-size: .8125rem; font-weight: 600; letter-spacing: .19em; line-height: 1.4; text-transform: uppercase; }
 .eyebrow + h1, .eyebrow + h2 { margin-block-start: .95rem; }
-.lede { color: var(--ink-soft); font-size: clamp(1.0625rem, 1rem + .32vw, 1.25rem); }
+.lede { color: var(--ink-soft); font: italic 500 clamp(1.4rem, 1.24rem + .65vw, 1.9rem)/1.25 var(--font-display); }
 .visually-hidden { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip-link { position: absolute; inset: .75rem auto auto .75rem; transform: translateY(-180%); z-index: 10; background: var(--ivory); padding: .65rem 1rem; }
 .skip-link:focus { transform: none; }
 
-.button { display: inline-flex; align-items: center; justify-content: center; min-block-size: var(--button-height); padding: .75rem clamp(.9rem, 2vw, 1.55rem); border: 1px solid transparent; font-size: var(--small); font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; transition: background var(--ease), color var(--ease), border-color var(--ease); }
+.button { display: inline-flex; align-items: center; justify-content: center; min-block-size: var(--button-height); padding: .75rem clamp(.9rem, 2vw, 1.55rem); border: 1px solid transparent; font-size: var(--small); font-weight: 600; line-height: 1.3; letter-spacing: .015em; text-align: center; text-decoration: none; transition: background var(--ease), color var(--ease), border-color var(--ease); }
 .button--solid { background: var(--olive); color: var(--ivory); }
 .button--solid:hover { background: var(--olive-light); }
 .button--outline { border-color: var(--gold-ink); color: var(--charcoal); }
@@ -56,7 +56,7 @@ h1 em, h2 em { font-weight: inherit; }
 .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: .35rem .6rem; list-style: none; padding: 0; }
 .breadcrumbs li + li::before { content: "/"; margin-inline-end: .6rem; color: var(--gold-ink); }
 .page-intro { max-inline-size: 58rem; padding-block: clamp(3rem, 7vw, 7rem) clamp(2.5rem, 6vw, 5rem); text-align: center; }
-.page-intro h1 { text-wrap: balance; }
+.page-intro h1 { font-weight: 450; text-wrap: balance; }
 .page-intro .lede { max-inline-size: 39rem; margin: 1.25rem auto 0; text-wrap: pretty; }
 
 .feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .94fr); gap: clamp(2rem, 8vw, 8.75rem); align-items: center; }
