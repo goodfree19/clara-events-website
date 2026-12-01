@@ -61,6 +61,7 @@ h1 em, h2 em { font-weight: inherit; }
 
 .feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .94fr); gap: clamp(2rem, 8vw, 8.75rem); align-items: center; }
 .feature__photo img { inline-size: 100%; aspect-ratio: 1.04; object-fit: cover; object-position: center 56%; }
+.feature__photo--arches img { object-position: 28% 56%; }
 .feature__copy { max-inline-size: 32rem; }
 .feature__copy h2 + p { margin-block-start: 1.3rem; }
 .feature__copy p + p { margin-block-start: 1rem; }
@@ -117,6 +118,7 @@ h1 em, h2 em { font-weight: inherit; }
 .portfolio-preview h2 { font-size: var(--subheading); }
 .portfolio-preview h2 + p { margin-block-start: .7rem; }
 .event-grid + .portfolio-preview { margin-block-start: 4rem; }
+.portfolio-preview + .gallery { margin-block-start: clamp(2rem, 5vw, 4rem); }
 .event-card { display: block; text-decoration: none; }
 .event-card img { inline-size: 100%; aspect-ratio: 1.5; object-fit: cover; }
 .event-card .eyebrow { margin-block-start: 1rem; }
