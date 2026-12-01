@@ -28,3 +28,68 @@
   .hero__inner > p { animation-delay: 70ms; }
   .hero__inner > .actions { animation-delay: 130ms; }
 }
+
+.wedding-packages {
+  --package-wine: #481e21;
+  --package-paper: #fbf3e9;
+  --package-rule: #ae8c7a;
+  background: var(--package-wine);
+  color: var(--ivory);
+}
+.wedding-packages .section-lead p { max-inline-size: 30rem; color: var(--package-paper); }
+.wedding-packages h2 em { color: var(--champagne); }
+.wedding-packages :focus-visible { outline-color: var(--champagne); }
+.wedding-packages__grid, .package-inclusions__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+.wedding-package {
+  padding: clamp(1.2rem, 2.3vw, 1.9rem);
+  background: var(--package-paper);
+  color: var(--charcoal);
+}
+.wedding-package h3 { font-size: clamp(1.9rem, 1.52rem + .8vw, 2.5rem); }
+.wedding-package__price {
+  margin-block-start: .45rem;
+  color: var(--package-wine);
+  font: 500 clamp(2.6rem, 2.3rem + 1.2vw, 3.3rem)/1 var(--font-display);
+  font-variant-numeric: lining-nums;
+}
+.wedding-package__guests { margin-block-start: .4rem; color: var(--ink-soft); font-weight: 600; }
+.wedding-package ul {
+  margin-block-start: 1rem;
+  padding: 1rem 0 0 1.05rem;
+  border-block-start: 1px solid var(--line);
+  font-size: var(--small);
+}
+.wedding-package li + li, .package-inclusions li + li { margin-block-start: .35rem; }
+.wedding-package li::marker { color: var(--gold-ink); }
+
+.package-inclusions { margin-block-start: 1.75rem; border-block: 1px solid var(--package-rule); }
+.package-inclusions summary {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  min-block-size: 3.25rem;
+  padding-block: .7rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.package-inclusions summary::-webkit-details-marker { display: none; }
+.package-inclusions summary svg { flex: none; inline-size: 1rem; block-size: 1rem; transform: rotate(-90deg); }
+.package-inclusions[open] summary svg { transform: none; }
+.package-inclusions__grid { padding: .5rem 0 1.5rem; gap: 1.7rem 1rem; }
+.package-inclusions h3 { color: var(--champagne); font-size: 1.45rem; }
+.package-inclusions ul { margin-block-start: .65rem; padding-inline-start: 1.05rem; font-size: var(--small); }
+.package-inquiry { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.2rem; margin-block-start: 1.5rem; }
+.package-inquiry span { white-space: nowrap; }
+
+@media (min-width: 36rem) {
+  .wedding-packages__grid, .package-inclusions__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 64rem) {
+  .wedding-packages__grid, .package-inclusions__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
