@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="/clara-events-website/assets/css/site.css">
   <link rel="stylesheet" href="/clara-events-website/assets/css/home.css">
   <script src="/clara-events-website/assets/js/navigation.js" type="module"></script>
+  <script src="/clara-events-website/assets/js/hero-film.js" type="module"></script>
   
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://goodfree19.github.io/clara-events-website/#clara-events","name":"Clara Events","url":"https://goodfree19.github.io/clara-events-website/","sameAs":["https://www.facebook.com/claraevents/"],"logo":"https://goodfree19.github.io/clara-events-website/assets/images/logo/clara-transparent-logo.webp"},{"@type":"WebSite","@id":"https://goodfree19.github.io/clara-events-website/#website","url":"https://goodfree19.github.io/clara-events-website/","name":"Clara Events","publisher":{"@id":"https://goodfree19.github.io/clara-events-website/#clara-events"},"inLanguage":"en"},{"@type":"WebPage","url":"https://goodfree19.github.io/clara-events-website/","name":"Clara Events | Creating Beautiful Moments","description":"Meet Clara Events, find event inquiry details, and start a conversation about your celebration.","isPartOf":{"@id":"https://goodfree19.github.io/clara-events-website/#website"},"inLanguage":"en"}]}</script>
 </head>
@@ -50,9 +51,18 @@
   <div class="shell hero__inner">
     <h1>Creating beautiful<br class="hero-break"> moments, <em>making<br class="hero-break"> lasting memories.</em></h1>
     <p>Tell us what you’re celebrating and how you’d like it to feel. Let’s start with a conversation about your event.</p>
-    <div class="actions"><a href="/clara-events-website/contact/#inquiry" class="button button--light">Plan Your Event</a><a href="/clara-events-website/portfolio/" class="button button--glass">Explore Our Portfolio</a></div>
+    <div class="actions"><a href="/clara-events-website/contact/#inquiry" class="button button--light">Plan Your Event</a><a href="/clara-events-website/portfolio/" class="button button--glass">Explore Our Portfolio</a><a id="hero-film-trigger" href="https://www.facebook.com/reel/1098309293251340/" class="button button--glass">Watch Pre-Wedding Film</a></div>
   </div>
   <p class="hero__credit">Illustrative image</p>
+  <dialog id="hero-film" class="lightbox hero-film" aria-labelledby="hero-film-title">
+    <form method="dialog"><button class="button button--glass lightbox__close" type="submit" autofocus>Close</button></form>
+    <h2 id="hero-film-title">Aldren and Rose Ann’s pre-wedding film</h2>
+    <div class="hero-film__player"></div>
+    <p><a href="https://www.facebook.com/reel/1098309293251340/">Watch on Facebook</a></p>
+  </dialog>
+  <template id="hero-film-embed">
+    <iframe src="https://www.facebook.com/plugins/video.php?height=314&amp;href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1098309293251340%2F&amp;show_text=false&amp;width=560&amp;t=0" title="Clara Events pre-wedding film on Facebook" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </template>
 </section>
 <section class="section shell feature">
   <figure class="editorial-photo feature__photo"><img class="" src="/clara-events-website/assets/images/about/garden-table-details-1024.webp" srcset="/clara-events-website/assets/images/about/garden-table-details-480.webp 480w, /clara-events-website/assets/images/about/garden-table-details-800.webp 800w, /clara-events-website/assets/images/about/garden-table-details-1024.webp 1024w" sizes="(min-width: 48rem) 39vw, 90vw" width="1024" height="1536" alt="Ivory garden roses, tapered candles and crystal glasses on a linen table" loading="lazy" decoding="async"><figcaption class="image-credit">Illustrative image</figcaption></figure>
