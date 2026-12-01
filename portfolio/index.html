@@ -23,11 +23,13 @@
   <meta name="twitter:image" content="https://goodfree19.github.io/clara-events-website/assets/images/events/clara-events-wedding-kiss-under-chandeliers.jpg">
   <meta name="twitter:image:alt" content="Newlyweds kiss beneath crystal chandeliers, surrounded by ivory and blush flowers.">
   <link rel="icon" type="image/svg+xml" href="/clara-events-website/assets/images/logo/favicon.svg">
-  <link rel="preload" href="/clara-events-website/assets/fonts/cormorant-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/clara-events-website/assets/css/tokens.css">
-  <link rel="stylesheet" href="/clara-events-website/assets/css/site.css?v=event-photos">
+  <link rel="preload" href="/clara-events-website/assets/fonts/bodoni-moda-normal.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/clara-events-website/assets/css/tokens.css?v=bodoni-moda">
+  <link rel="stylesheet" href="/clara-events-website/assets/css/site.css?v=editorial-type">
   
   <script src="/clara-events-website/assets/js/navigation.js" type="module"></script>
+  <script src="/clara-events-website/assets/js/motion.js" type="module"></script>
+  <script src="/clara-events-website/assets/js/portfolio.js?v=filters" type="module"></script>
   
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://goodfree19.github.io/clara-events-website/#clara-events","name":"Clara Events","url":"https://goodfree19.github.io/clara-events-website/","sameAs":["https://www.facebook.com/claraevents/"],"logo":"https://goodfree19.github.io/clara-events-website/assets/images/logo/clara-transparent-logo.webp"},{"@type":"WebSite","@id":"https://goodfree19.github.io/clara-events-website/#website","url":"https://goodfree19.github.io/clara-events-website/","name":"Clara Events","publisher":{"@id":"https://goodfree19.github.io/clara-events-website/#clara-events"},"inLanguage":"en"},{"@type":"CollectionPage","url":"https://goodfree19.github.io/clara-events-website/portfolio/","name":"Event Portfolio","description":"Explore the Clara Events portfolio of pre-wedding portraits, wedding ceremonies, receptions and tablescapes.","isPartOf":{"@id":"https://goodfree19.github.io/clara-events-website/#website"},"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://goodfree19.github.io/clara-events-website/"},{"@type":"ListItem","position":2,"name":"Portfolio","item":"https://goodfree19.github.io/clara-events-website/portfolio/"}]}]}</script>
 </head>
@@ -47,59 +49,70 @@
     <nav class="shell breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/clara-events-website/">Home</a></li><li aria-current="page">Portfolio</li></ol></nav>
     <section class="page-intro shell"><h1>Portfolio</h1><p class="lede">Explore pre-wedding portraits, wedding ceremonies, receptions and tablescapes from Clara Events.</p></section>
   <section class="section section--after-intro shell">
-    <article class="portfolio-preview">
-      <div>
-        <h2>Aldren and Rose Ann’s pre-wedding photos</h2>
-        <p>From shaded stone arches to sunlit sand dunes.</p>
-        <a class="text-link" href="/clara-events-website/portfolio/event-preview/">View the pre-wedding gallery</a>
+    <div data-filters hidden>
+      <div class="filters" role="group" aria-label="Filter portfolio">
+        <button type="button" data-filter="" aria-pressed="true" aria-controls="portfolio-results">All</button>
+        <button type="button" data-filter="pre-wedding" aria-pressed="false" aria-controls="portfolio-results">Pre-wedding</button>
+        <button type="button" data-filter="weddings" aria-pressed="false" aria-controls="portfolio-results">Weddings</button>
+        <button type="button" data-filter="tablescapes" aria-pressed="false" aria-controls="portfolio-results">Tablescapes</button>
       </div>
-      <img src="/clara-events-website/assets/images/events/clara-events-pre-wedding-red-gown-in-the-dunes.jpg" width="1440" height="960" alt="A couple looks back as the train of a red gown sweeps across the sand." fetchpriority="high">
-    </article>
-    <div class="gallery">
-      <figure>
-        <a class="gallery__image" href="/clara-events-website/assets/images/events/clara-events-mountain-wedding-aisle.jpg" aria-label="View full photo: White floral arches and lanterns line a lakeside wedding aisle beneath a cloud-covered mountain."><img src="/clara-events-website/assets/images/events/clara-events-mountain-wedding-aisle.jpg" width="1174" height="1400" alt="White floral arches and lanterns line a lakeside wedding aisle beneath a cloud-covered mountain." fetchpriority="high" decoding="async"></a>
-        <figcaption>Wedding aisle by the lake</figcaption>
-      </figure>
-      <figure>
-        <a class="gallery__image" href="/clara-events-website/assets/images/events/clara-events-wedding-kiss-under-chandeliers.jpg" aria-label="View full photo: Newlyweds kiss beneath crystal chandeliers, surrounded by ivory and blush flowers."><img src="/clara-events-website/assets/images/events/clara-events-wedding-kiss-under-chandeliers.jpg" width="1400" height="933" alt="Newlyweds kiss beneath crystal chandeliers, surrounded by ivory and blush flowers." loading="lazy" decoding="async"></a>
-        <figcaption>A kiss beneath chandeliers</figcaption>
-      </figure>
-      <figure>
-        <a class="gallery__image" href="/clara-events-website/assets/images/events/clara-events-orange-rose-wedding-reception.jpg" aria-label="View full photo: A bride and groom stand between orange roses and crystal candelabras beneath hanging bulbs."><img src="/clara-events-website/assets/images/events/clara-events-orange-rose-wedding-reception.jpg" width="1400" height="1050" alt="A bride and groom stand between orange roses and crystal candelabras beneath hanging bulbs." loading="lazy" decoding="async"></a>
-        <figcaption>Orange roses and crystal</figcaption>
-      </figure>
-      <figure>
-        <a class="gallery__image" href="/clara-events-website/assets/images/events/clara-events-pink-floral-wedding-reception.jpg" aria-label="View full photo: Pink blossoms, illuminated bird ornaments and chandeliers hang above a wedding cake and flower-lined aisle."><img src="/clara-events-website/assets/images/events/clara-events-pink-floral-wedding-reception.jpg" width="1400" height="1167" alt="Pink blossoms, illuminated bird ornaments and chandeliers hang above a wedding cake and flower-lined aisle." loading="lazy" decoding="async"></a>
-        <figcaption>Pink blossoms and illuminated birds</figcaption>
-      </figure>
-      <figure>
-        <a class="gallery__image" href="/clara-events-website/assets/images/events/clara-events-red-floral-wedding-portrait.jpg" aria-label="View full photo: A bride and groom hold hands beneath red hanging flowers and gold chandeliers."><img src="/clara-events-website/assets/images/events/clara-events-red-floral-wedding-portrait.jpg" width="1400" height="933" alt="A bride and groom hold hands beneath red hanging flowers and gold chandeliers." loading="lazy" decoding="async"></a>
-        <figcaption>Wedding portrait beneath red florals</figcaption>
-      </figure>
-      <figure>
-        <a class="gallery__image" href="/clara-events-website/assets/images/events/clara-events-peach-canopy-wedding-stage.jpg" aria-label="View full photo: Peach draping and white pendant lights frame a flower-lined wedding stage with a mountain backdrop."><img src="/clara-events-website/assets/images/events/clara-events-peach-canopy-wedding-stage.jpg" width="1142" height="1280" alt="Peach draping and white pendant lights frame a flower-lined wedding stage with a mountain backdrop." loading="lazy" decoding="async"></a>
-        <figcaption>A peach canopy with a mountain view</figcaption>
-      </figure>
-      <figure>
-        <a class="gallery__image" href="/clara-events-website/assets/images/events/clara-events-wedding-couple-on-lit-dance-floor.jpg" aria-label="View full photo: Newlyweds embrace on a blue-lit dance floor between tables lined with yellow and pink flowers."><img src="/clara-events-website/assets/images/events/clara-events-wedding-couple-on-lit-dance-floor.jpg" width="1400" height="933" alt="Newlyweds embrace on a blue-lit dance floor between tables lined with yellow and pink flowers." loading="lazy" decoding="async"></a>
-        <figcaption>A blue-lit dance floor</figcaption>
-      </figure>
-      <figure>
-        <a class="gallery__image" href="/clara-events-website/assets/images/events/clara-events-red-draped-reception.jpg" aria-label="View full photo: Red ceiling drapes and crystal chandeliers frame a reception stage lit by white spotlights."><img src="/clara-events-website/assets/images/events/clara-events-red-draped-reception.jpg" width="1400" height="1050" alt="Red ceiling drapes and crystal chandeliers frame a reception stage lit by white spotlights." loading="lazy" decoding="async"></a>
-        <figcaption>Red draping and chandeliers</figcaption>
-      </figure>
-      <figure>
-        <a class="gallery__image" href="/clara-events-website/assets/images/events/clara-events-tropical-citrus-tablescape.jpg" aria-label="View full photo: A long mirrored table is set with patterned plates, gold candle holders, citrus and tropical flowers."><img src="/clara-events-website/assets/images/events/clara-events-tropical-citrus-tablescape.jpg" width="723" height="1286" alt="A long mirrored table is set with patterned plates, gold candle holders, citrus and tropical flowers." loading="lazy" decoding="async"></a>
-        <figcaption>A tropical citrus tablescape</figcaption>
-      </figure>
-      <figure>
-        <a class="gallery__image" href="/clara-events-website/assets/images/events/clara-events-spotlit-wedding-portrait.jpg" aria-label="View full photo: A bride and groom pose on a sparkling aisle amid beams of white light."><img src="/clara-events-website/assets/images/events/clara-events-spotlit-wedding-portrait.jpg" width="1400" height="934" alt="A bride and groom pose on a sparkling aisle amid beams of white light." loading="lazy" decoding="async"></a>
-        <figcaption>A wedding portrait in the spotlight</figcaption>
-      </figure>
-      <figure>
-        <a class="gallery__image" href="/clara-events-website/assets/images/events/clara-events-emerald-and-gold-tablescape.jpg" aria-label="View full photo: White candelabras, amber goblets and gold charger plates sit on emerald table linens."><img src="/clara-events-website/assets/images/events/clara-events-emerald-and-gold-tablescape.jpg" width="1050" height="1400" alt="White candelabras, amber goblets and gold charger plates sit on emerald table linens." loading="lazy" decoding="async"></a>
-        <figcaption>An emerald and gold tablescape</figcaption>
-      </figure>
+      <p class="visually-hidden" role="status"></p>
+    </div>
+    <div id="portfolio-results">
+      <article class="portfolio-preview" data-event-category="pre-wedding" data-enter>
+        <div>
+          <h2>Aldren and Rose Ann’s pre-wedding photos</h2>
+          <p>From shaded stone arches to sunlit sand dunes.</p>
+          <a class="text-link" href="/clara-events-website/portfolio/event-preview/">View the pre-wedding gallery</a>
+        </div>
+        <img src="/clara-events-website/assets/images/events/clara-events-pre-wedding-red-gown-in-the-dunes.jpg" width="1440" height="960" alt="A couple looks back as the train of a red gown sweeps across the sand." fetchpriority="high">
+      </article>
+      <div class="gallery" data-portfolio-photos>
+        <figure data-event-category="weddings">
+          <a class="gallery__image" href="/clara-events-website/assets/images/events/clara-events-mountain-wedding-aisle.jpg" aria-label="View full photo: White floral arches and lanterns line a lakeside wedding aisle beneath a cloud-covered mountain."><img src="/clara-events-website/assets/images/events/clara-events-mountain-wedding-aisle.jpg" width="1174" height="1400" alt="White floral arches and lanterns line a lakeside wedding aisle beneath a cloud-covered mountain." fetchpriority="high" decoding="async"></a>
+          <figcaption>Wedding aisle by the lake</figcaption>
+        </figure>
+        <figure data-event-category="weddings">
+          <a class="gallery__image" href="/clara-events-website/assets/images/events/clara-events-wedding-kiss-under-chandeliers.jpg" aria-label="View full photo: Newlyweds kiss beneath crystal chandeliers, surrounded by ivory and blush flowers."><img src="/clara-events-website/assets/images/events/clara-events-wedding-kiss-under-chandeliers.jpg" width="1400" height="933" alt="Newlyweds kiss beneath crystal chandeliers, surrounded by ivory and blush flowers." loading="lazy" decoding="async"></a>
+          <figcaption>A kiss beneath chandeliers</figcaption>
+        </figure>
+        <figure data-event-category="weddings">
+          <a class="gallery__image" href="/clara-events-website/assets/images/events/clara-events-orange-rose-wedding-reception.jpg" aria-label="View full photo: A bride and groom stand between orange roses and crystal candelabras beneath hanging bulbs."><img src="/clara-events-website/assets/images/events/clara-events-orange-rose-wedding-reception.jpg" width="1400" height="1050" alt="A bride and groom stand between orange roses and crystal candelabras beneath hanging bulbs." loading="lazy" decoding="async"></a>
+          <figcaption>Orange roses and crystal</figcaption>
+        </figure>
+        <figure data-event-category="weddings">
+          <a class="gallery__image" href="/clara-events-website/assets/images/events/clara-events-pink-floral-wedding-reception.jpg" aria-label="View full photo: Pink blossoms, illuminated bird ornaments and chandeliers hang above a wedding cake and flower-lined aisle."><img src="/clara-events-website/assets/images/events/clara-events-pink-floral-wedding-reception.jpg" width="1400" height="1167" alt="Pink blossoms, illuminated bird ornaments and chandeliers hang above a wedding cake and flower-lined aisle." loading="lazy" decoding="async"></a>
+          <figcaption>Pink blossoms and illuminated birds</figcaption>
+        </figure>
+        <figure data-event-category="weddings">
+          <a class="gallery__image" href="/clara-events-website/assets/images/events/clara-events-red-floral-wedding-portrait.jpg" aria-label="View full photo: A bride and groom hold hands beneath red hanging flowers and gold chandeliers."><img src="/clara-events-website/assets/images/events/clara-events-red-floral-wedding-portrait.jpg" width="1400" height="933" alt="A bride and groom hold hands beneath red hanging flowers and gold chandeliers." loading="lazy" decoding="async"></a>
+          <figcaption>Wedding portrait beneath red florals</figcaption>
+        </figure>
+        <figure data-event-category="weddings">
+          <a class="gallery__image" href="/clara-events-website/assets/images/events/clara-events-peach-canopy-wedding-stage.jpg" aria-label="View full photo: Peach draping and white pendant lights frame a flower-lined wedding stage with a mountain backdrop."><img src="/clara-events-website/assets/images/events/clara-events-peach-canopy-wedding-stage.jpg" width="1142" height="1280" alt="Peach draping and white pendant lights frame a flower-lined wedding stage with a mountain backdrop." loading="lazy" decoding="async"></a>
+          <figcaption>A peach canopy with a mountain view</figcaption>
+        </figure>
+        <figure data-event-category="weddings">
+          <a class="gallery__image" href="/clara-events-website/assets/images/events/clara-events-wedding-couple-on-lit-dance-floor.jpg" aria-label="View full photo: Newlyweds embrace on a blue-lit dance floor between tables lined with yellow and pink flowers."><img src="/clara-events-website/assets/images/events/clara-events-wedding-couple-on-lit-dance-floor.jpg" width="1400" height="933" alt="Newlyweds embrace on a blue-lit dance floor between tables lined with yellow and pink flowers." loading="lazy" decoding="async"></a>
+          <figcaption>A blue-lit dance floor</figcaption>
+        </figure>
+        <figure data-event-category="weddings">
+          <a class="gallery__image" href="/clara-events-website/assets/images/events/clara-events-red-draped-reception.jpg" aria-label="View full photo: Red ceiling drapes and crystal chandeliers frame a reception stage lit by white spotlights."><img src="/clara-events-website/assets/images/events/clara-events-red-draped-reception.jpg" width="1400" height="1050" alt="Red ceiling drapes and crystal chandeliers frame a reception stage lit by white spotlights." loading="lazy" decoding="async"></a>
+          <figcaption>Red draping and chandeliers</figcaption>
+        </figure>
+        <figure data-event-category="tablescapes">
+          <a class="gallery__image" href="/clara-events-website/assets/images/events/clara-events-tropical-citrus-tablescape.jpg" aria-label="View full photo: A long mirrored table is set with patterned plates, gold candle holders, citrus and tropical flowers."><img src="/clara-events-website/assets/images/events/clara-events-tropical-citrus-tablescape.jpg" width="723" height="1286" alt="A long mirrored table is set with patterned plates, gold candle holders, citrus and tropical flowers." loading="lazy" decoding="async"></a>
+          <figcaption>A tropical citrus tablescape</figcaption>
+        </figure>
+        <figure data-event-category="weddings">
+          <a class="gallery__image" href="/clara-events-website/assets/images/events/clara-events-spotlit-wedding-portrait.jpg" aria-label="View full photo: A bride and groom pose on a sparkling aisle amid beams of white light."><img src="/clara-events-website/assets/images/events/clara-events-spotlit-wedding-portrait.jpg" width="1400" height="934" alt="A bride and groom pose on a sparkling aisle amid beams of white light." loading="lazy" decoding="async"></a>
+          <figcaption>A wedding portrait in the spotlight</figcaption>
+        </figure>
+        <figure data-event-category="tablescapes">
+          <a class="gallery__image" href="/clara-events-website/assets/images/events/clara-events-emerald-and-gold-tablescape.jpg" aria-label="View full photo: White candelabras, amber goblets and gold charger plates sit on emerald table linens."><img src="/clara-events-website/assets/images/events/clara-events-emerald-and-gold-tablescape.jpg" width="1050" height="1400" alt="White candelabras, amber goblets and gold charger plates sit on emerald table linens." loading="lazy" decoding="async"></a>
+          <figcaption>An emerald and gold tablescape</figcaption>
+        </figure>
+      </div>
     </div>
   </section><section class="cta">
   <div class="shell cta__inner">

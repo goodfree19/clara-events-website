@@ -8,7 +8,8 @@ a { color: inherit; text-underline-offset: .22em; }
 button, input, textarea { font: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
-h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 500; line-height: .98; letter-spacing: -.03em; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 400; line-height: 1.1; letter-spacing: -.025em; }
+h1, h2 { letter-spacing: -1px; }
 h1 { font-size: var(--title); }
 h2 { font-size: var(--heading); }
 h3 { font-size: var(--subheading); }
@@ -118,7 +119,7 @@ h1 em, h2 em { font-weight: inherit; }
 .portfolio-preview h2 { font-size: var(--subheading); }
 .portfolio-preview h2 + p { margin-block-start: .7rem; }
 .event-grid + .portfolio-preview { margin-block-start: 4rem; }
-.portfolio-preview + .gallery { margin-block-start: clamp(2rem, 5vw, 4rem); }
+.portfolio-preview:not([hidden]) + .gallery { margin-block-start: clamp(2rem, 5vw, 4rem); }
 .event-card { display: block; text-decoration: none; }
 .event-card img { inline-size: 100%; aspect-ratio: 1.5; object-fit: cover; }
 .event-card .eyebrow { margin-block-start: 1rem; }
@@ -127,6 +128,7 @@ h1 em, h2 em { font-weight: inherit; }
 .event-grid article > p { margin-block-start: .6rem; }
 .filters { display: flex; flex-wrap: wrap; gap: .6rem; margin-block-end: 1.5rem; }
 .filters button { min-block-size: 2.75rem; padding: .45rem .85rem; border: 1px solid var(--gold-ink); background: transparent; color: var(--charcoal); }
+.filters button:hover { border-color: var(--olive); background: var(--tint); }
 .filters button[aria-pressed="true"] { background: var(--olive); border-color: var(--olive); color: var(--ivory); }
 .event-cover img { inline-size: 100%; aspect-ratio: 2; object-fit: cover; }
 .event-description { max-inline-size: var(--narrow); margin-block: clamp(2.4rem, 5.5vw, 5rem); }
@@ -164,6 +166,21 @@ h1 em, h2 em { font-weight: inherit; }
   .footer-main, .footer-main:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1rem; }
   .footer-brand { grid-column: 1 / -1; }
   .desktop-break { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes editorial-entrance {
+    from { opacity: .65; transform: translateY(.75rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .has-entered { animation: editorial-entrance 550ms ease-out; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .gallery__image { overflow: hidden; }
+  .gallery__image img { transition: transform 450ms ease; }
+  .gallery__image:hover img { transform: scale(1.035); }
 }
 
 @media (prefers-reduced-motion: reduce) {

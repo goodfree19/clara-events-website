@@ -4,7 +4,9 @@ const lightbox = document.querySelector("[data-lightbox]");
 
 if (filters) {
   const buttons = [...filters.querySelectorAll("button")];
-  const cards = [...document.querySelectorAll("[data-event-category]")];
+  const results = document.querySelector("#portfolio-results");
+  const cards = [...results.querySelectorAll("[data-event-category]")];
+  const photos = results.querySelector("[data-portfolio-photos]");
   const status = filters.querySelector('[role="status"]');
   filters.hidden = false;
   for (const button of buttons) {
@@ -12,8 +14,9 @@ if (filters) {
       const category = button.dataset.filter;
       for (const control of buttons) control.setAttribute("aria-pressed", String(control === button));
       for (const card of cards) card.hidden = Boolean(category && category !== card.dataset.eventCategory);
+      photos.hidden = !photos.querySelector("[data-event-category]:not([hidden])");
       const visible = cards.filter(card => !card.hidden).length;
-      status.textContent = `${visible} ${visible === 1 ? "event" : "events"} shown`;
+      status.textContent = `${visible} ${visible === 1 ? "item" : "items"} shown`;
     });
   }
 }
