@@ -93,3 +93,54 @@
 @media (min-width: 64rem) {
   .wedding-packages__grid, .package-inclusions__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+.client-reviews {
+  background: var(--surface);
+  border-block-start: 1px solid var(--line);
+}
+.client-reviews .section-lead { margin-block-end: clamp(1.65rem, 3.5vw, 3rem); }
+.client-reviews h2 { text-wrap: balance; }
+.client-reviews h2 em { color: var(--gold-ink); }
+.client-reviews__featured, .client-reviews__archive {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.45rem, 3.6vw, 3.25rem);
+}
+.client-review { min-inline-size: 0; border-block-start: 1px solid var(--line); padding-block-start: 1.2rem; }
+.client-review blockquote { margin: 0; overflow-wrap: anywhere; }
+.client-review blockquote p + p { margin-block-start: .8rem; }
+.client-review figcaption { margin-block-start: 1rem; }
+.client-review__name { display: block; font-weight: 700; }
+.client-review__role { display: block; color: var(--ink-soft); font-size: var(--small); }
+.client-reviews__featured .client-review { display: flex; flex-direction: column; justify-content: space-between; }
+.client-reviews__featured blockquote {
+  font: italic 500 clamp(1.5rem, 1.23rem + .85vw, 2.1rem)/1.18 var(--font-display);
+  text-wrap: pretty;
+}
+.client-reviews__featured blockquote p:first-child::before { content: "“"; }
+.client-reviews__featured blockquote p:last-child::after { content: "”"; }
+.client-reviews__more { margin-block-start: clamp(1.75rem, 4vw, 3rem); border-block: 1px solid var(--line); }
+.client-reviews__more summary {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  min-block-size: 3.25rem;
+  padding-block: .7rem;
+  color: var(--olive);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.client-reviews__more summary:hover { color: var(--gold-ink); }
+.client-reviews__more summary::-webkit-details-marker { display: none; }
+.client-reviews__more summary svg { flex: none; inline-size: 1rem; block-size: 1rem; transform: rotate(-90deg); }
+.client-reviews__more[open] summary svg { transform: none; }
+.client-reviews__more:not([open]) .client-reviews__collapse,
+.client-reviews__more[open] .client-reviews__expand { display: none; }
+.client-reviews__archive { padding-block: .4rem 1.6rem; }
+.client-reviews__archive blockquote { max-inline-size: 62ch; }
+
+@media (min-width: 48rem) {
+  .client-reviews__featured { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .client-reviews__archive { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
