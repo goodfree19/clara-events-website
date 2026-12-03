@@ -1,7 +1,3 @@
-const trigger = document.querySelector("#hero-film-trigger");
-const dialog = document.querySelector("#hero-film");
-const player = dialog.querySelector(".hero-film__player");
-const embed = document.querySelector("#hero-film-embed");
 const background = document.querySelector(".hero__video");
 const motionToggle = document.querySelector(".hero__motion");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -14,7 +10,7 @@ function syncBackground() {
     motionToggle.hidden = true;
   }
 
-  if (reducedMotion.matches || !wantsMotion || dialog.open) {
+  if (reducedMotion.matches || !wantsMotion) {
     background.pause();
     return;
   }
@@ -36,7 +32,7 @@ function updateMotionLabel() {
 }
 
 background.addEventListener("playing", () => {
-  if (!reducedMotion.matches && wantsMotion && !dialog.open) {
+  if (!reducedMotion.matches && wantsMotion) {
     background.hidden = false;
     updateMotionLabel();
   }
@@ -52,22 +48,3 @@ motionToggle.addEventListener("click", () => {
 });
 reducedMotion.addEventListener("change", syncBackground);
 syncBackground();
-
-if (typeof dialog.showModal === "function") {
-  trigger.setAttribute("aria-haspopup", "dialog");
-
-  trigger.addEventListener("click", (event) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-
-    event.preventDefault();
-    dialog.showModal();
-    syncBackground();
-    player.append(embed.content.cloneNode(true));
-  });
-
-  dialog.addEventListener("close", () => {
-    player.replaceChildren();
-    syncBackground();
-    trigger.focus();
-  });
-}
