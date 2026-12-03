@@ -228,3 +228,39 @@ h1 em, h2 em { font-weight: inherit; }
     grid-template-columns: minmax(0, 1fr) minmax(0, .62fr) minmax(0, 1.28fr) minmax(0, 1.18fr);
   }
 }
+
+.footer-social-links { display: flex; flex-wrap: wrap; gap: .6rem; }
+.footer-contact .footer-social-links a {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 3rem;
+  min-block-size: 3rem;
+  border: 1px solid var(--taupe);
+  color: var(--olive);
+  transition: color var(--ease), background var(--ease), border-color var(--ease);
+}
+.footer-contact .footer-social-links a:hover {
+  border-color: var(--olive);
+  background: var(--olive);
+  color: var(--ivory);
+}
+.footer-social-links svg { inline-size: 1.375rem; block-size: 1.375rem; }
+
+.footer-main--brochure:has(+ .footer-map) { padding-block-end: clamp(2rem, 4vw, 3.5rem); }
+.footer-map { padding-block-end: clamp(2rem, 4vw, 3.5rem); }
+.footer-map figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1.5rem;
+  margin-block-end: .7rem;
+}
+.footer-map h2 { font-size: clamp(1.75rem, 1.45rem + 1vw, 2.5rem); }
+.footer-map iframe {
+  display: block;
+  inline-size: 100%;
+  block-size: clamp(16rem, 30vw, 24rem);
+  border: 0;
+  background: var(--surface);
+}
