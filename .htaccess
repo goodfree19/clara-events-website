@@ -2,6 +2,12 @@ Options -Indexes
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.claraphotographyandevents\.com(?::443)?$ [NC]
+  RewriteRule ^ https://claraphotographyandevents.com%{REQUEST_URI} [R=301,L]
+</IfModule>
+
 <IfModule mod_alias.c>
   RedirectMatch 404 "(^|/)\.(?!well-known(?:/|$))"
 </IfModule>
