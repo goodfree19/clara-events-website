@@ -2,8 +2,12 @@ const form = document.querySelector("[data-inquiry]");
 const fields = [...form.querySelectorAll(".field input, .field textarea")];
 const status = form.querySelector(".form-status");
 const send = form.querySelector('button[type="submit"]');
-const unavailable = "Website submissions are currently closed. Please reach out through the Clara Events Facebook link.";
+const unavailable = "The inquiry form is unavailable right now. Try again or contact Clara Events directly.";
+const minimumTokenAge = 2000;
+const maximumTokenAge = 119 * 60 * 1000;
 let lastAttempt;
+let readyToken;
+let readinessRequest;
 
 function showStatus(message, state) {
   status.textContent = message;
@@ -24,6 +28,52 @@ function validate(field) {
   if (field.name === "guests" && !field.validity.valid) return "Enter a whole number between 1 and 1,000,000.";
   if (field.name === "event_date" && !field.validity.valid) return "Enter a valid date.";
   return field.validity.valid ? "" : field.validationMessage;
+}
+
+async function requestJson(options) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch(form.action, {
+      headers: { Accept: "application/json" },
+      cache: "no-store",
+      redirect: "error",
+      signal: controller.signal,
+      ...options,
+    });
+    const contentType = response.headers.get("content-type") ?? "";
+    if (!contentType.includes("application/json")) throw new Error("Unexpected inquiry response");
+    const result = await response.json();
+    if (!result || typeof result !== "object" || Array.isArray(result)) throw new Error("Invalid inquiry response");
+    return { response, result };
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+function getReadyToken() {
+  if (readyToken && performance.now() - readyToken.receivedAt < maximumTokenAge) {
+    return Promise.resolve(readyToken);
+  }
+  readinessRequest ??= requestJson().then(({ response, result }) => {
+    if (!response.ok || result.available !== true || typeof result.form_token !== "string" || !result.form_token) {
+      return null;
+    }
+    readyToken = { value: result.form_token, receivedAt: performance.now() };
+    return readyToken;
+  }).catch(() => null).finally(() => {
+    readinessRequest = undefined;
+  });
+  return readinessRequest;
+}
+
+async function postWithToken(body) {
+  const token = await getReadyToken();
+  if (!token) return null;
+  const wait = minimumTokenAge - (performance.now() - token.receivedAt);
+  if (wait > 0) await new Promise(resolve => setTimeout(resolve, Math.ceil(wait)));
+  body.set("form_token", token.value);
+  return requestJson({ method: "POST", body });
 }
 
 for (const field of fields) {
@@ -47,32 +97,27 @@ form.addEventListener("submit", async (event) => {
     firstInvalid.focus();
     return;
   }
-  if (form.dataset.enabled !== "true") {
-    showStatus(unavailable, "error");
-    return;
-  }
-
   send.disabled = true;
   send.textContent = "Sending…";
   try {
     const body = new URLSearchParams(new FormData(form));
     const values = body.toString();
-    if (typeof crypto.randomUUID === "function") {
+    if (typeof globalThis.crypto?.randomUUID === "function") {
       if (lastAttempt?.values !== values) lastAttempt = { values, key: crypto.randomUUID() };
       body.set("request_id", lastAttempt.key);
     }
-    const response = await fetch(form.action, {
-      method: "POST",
-      headers: { Accept: "application/json" },
-      body,
-      signal: AbortSignal.timeout(15000),
-      redirect: "error",
-    });
-    const contentType = response.headers.get("content-type") ?? "";
-    if (!contentType.includes("application/json")) throw new Error("Unexpected inquiry response");
-    const result = await response.json();
+    let reply = await postWithToken(body);
+    if (reply?.response.status === 403 && reply.result.code === "form_token") {
+      readyToken = undefined;
+      reply = await postWithToken(body);
+    }
+    if (!reply) {
+      showStatus(unavailable, "error");
+      return;
+    }
+    const { response, result } = reply;
     if (response.ok && result.stored === true && typeof result.reference === "string" && result.reference) {
-      form.reset();
+      if (new URLSearchParams(new FormData(form)).toString() === values) form.reset();
       lastAttempt = undefined;
       showStatus(`Your inquiry was received. Reference ${result.reference}.`, "success");
       return;
@@ -82,9 +127,11 @@ form.addEventListener("submit", async (event) => {
       for (const field of invalid) showError(field, result.fields[field.name]);
       invalid[0]?.focus();
     }
-    showStatus(result.message || "Your inquiry could not be sent. Please try again.", "error");
+    showStatus(typeof result.message === "string" && result.message
+      ? result.message
+      : "We couldn’t confirm receipt. Please try again or contact Clara Events directly.", "error");
   } catch {
-    showStatus("We couldn’t confirm receipt. Please try again or reach out through Facebook.", "error");
+    showStatus("We couldn’t confirm receipt. Please try again or contact Clara Events directly.", "error");
   } finally {
     send.disabled = false;
     send.textContent = "Send Inquiry";
@@ -93,3 +140,6 @@ form.addEventListener("submit", async (event) => {
 
 form.noValidate = true;
 send.disabled = false;
+getReadyToken().then(token => {
+  if (!token && !status.textContent) showStatus(unavailable, "error");
+});
