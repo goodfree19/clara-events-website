@@ -26,10 +26,10 @@
   <link rel="preload" href="/clara-events-website/assets/fonts/cormorant-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/clara-events-website/assets/css/tokens.css?v=cormorant">
   <link rel="stylesheet" href="/clara-events-website/assets/css/site.css?v=footer-icons-map">
-  <link rel="stylesheet" href="/clara-events-website/assets/css/home.css?v=banner-intro">
+  <link rel="stylesheet" href="/clara-events-website/assets/css/home.css?v=banner-loop">
   <script src="/clara-events-website/assets/js/navigation.js" type="module"></script>
   <script src="/clara-events-website/assets/js/motion.js" type="module"></script>
-  <script src="/clara-events-website/assets/js/hero-film.js?v=banner-intro" type="module"></script>
+  <script src="/clara-events-website/assets/js/hero-film.js?v=banner-loop" type="module"></script>
   
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://goodfree19.github.io/clara-events-website/#clara-events","name":"Clara Events","url":"https://goodfree19.github.io/clara-events-website/","sameAs":["https://www.facebook.com/claraevents/"],"logo":"https://goodfree19.github.io/clara-events-website/assets/images/logo/clara-transparent-logo.webp"},{"@type":"WebSite","@id":"https://goodfree19.github.io/clara-events-website/#website","url":"https://goodfree19.github.io/clara-events-website/","name":"Clara Events","publisher":{"@id":"https://goodfree19.github.io/clara-events-website/#clara-events"},"inLanguage":"en"},{"@type":"WebPage","url":"https://goodfree19.github.io/clara-events-website/","name":"Clara Events | Creating Beautiful Moments","description":"Meet Clara Events, find event inquiry details, and start a conversation about your celebration.","isPartOf":{"@id":"https://goodfree19.github.io/clara-events-website/#website"},"inLanguage":"en"}]}</script>
 </head>
@@ -49,13 +49,16 @@
     
     <section class="hero">
   <img class="hero__image" src="/clara-events-website/assets/images/hero/clara-events-pre-wedding-banner-poster.jpg" width="1280" height="720" alt="A couple holding hands on sand dunes beneath a clouded sky, with a red gown flowing in the wind." fetchpriority="high">
-  <video class="hero__video" data-src="/clara-events-website/assets/video/clara-events-pre-wedding-banner.mp4" muted playsinline preload="none" aria-hidden="true" hidden></video>
+  <video class="hero__video" id="hero-background-video" data-src="/clara-events-website/assets/video/clara-events-pre-wedding-banner.mp4" muted playsinline loop preload="none" aria-hidden="true" hidden></video>
   <div class="shell hero__inner">
     <h1>Creating beautiful<br class="hero-break"> moments, <em>making<br class="hero-break"> lasting memories.</em></h1>
     <p>Tell us what you’re celebrating and how you’d like it to feel. Let’s start with a conversation about your event.</p>
     <div class="actions"><a href="/clara-events-website/contact/#inquiry" class="button button--light">Plan Your Event</a><a href="/clara-events-website/portfolio/" class="button button--glass">Explore Our Portfolio</a></div>
   </div>
 </section>
+<div class="shell hero-playback">
+  <button class="text-link hero-playback__toggle" type="button" aria-controls="hero-background-video" hidden>Play banner video</button>
+</div>
 <section class="section shell feature">
   <figure class="editorial-photo feature__photo feature__photo--arches"><img src="/clara-events-website/assets/images/events/clara-events-pre-wedding-couple-under-stone-arches.jpg" width="1440" height="960" alt="A couple walks arm in arm through a corridor of scalloped stone arches." loading="lazy" decoding="async"></figure>
   <div class="feature__copy" data-enter>
