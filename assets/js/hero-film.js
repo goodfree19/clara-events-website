@@ -1,50 +1,25 @@
 const background = document.querySelector(".hero__video");
-const motionToggle = document.querySelector(".hero__motion");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const introDurationMs = 4500;
 
-let wantsMotion = true;
-
-function syncBackground() {
-  if (reducedMotion.matches) {
-    background.hidden = true;
-    motionToggle.hidden = true;
-  }
-
-  if (reducedMotion.matches || !wantsMotion) {
-    background.pause();
-    return;
-  }
-
-  if (background.error) return;
-
-  if (!background.getAttribute("src")) {
-    background.src = background.dataset.src;
-  }
-  motionToggle.hidden = false;
-  background.play().catch(() => {
-    // The static banner remains visible when autoplay is blocked.
-    updateMotionLabel();
-  });
-}
-
-function updateMotionLabel() {
-  motionToggle.textContent = background.paused ? "Play background video" : "Pause background video";
-}
-
-background.addEventListener("playing", () => {
-  if (!reducedMotion.matches && wantsMotion) {
+if (!reducedMotion.matches) {
+  background.addEventListener("playing", () => {
+    if (reducedMotion.matches) return;
     background.hidden = false;
-    updateMotionLabel();
-  }
-});
-background.addEventListener("pause", updateMotionLabel);
-background.addEventListener("error", () => {
-  background.hidden = true;
-  motionToggle.hidden = true;
-});
-motionToggle.addEventListener("click", () => {
-  wantsMotion = background.paused;
-  syncBackground();
-});
-reducedMotion.addEventListener("change", syncBackground);
-syncBackground();
+    window.setTimeout(() => background.pause(), introDurationMs);
+  }, { once: true });
+
+  reducedMotion.addEventListener("change", () => {
+    if (reducedMotion.matches) {
+      background.pause();
+      background.hidden = true;
+    }
+  });
+
+  background.addEventListener("error", () => {
+    background.hidden = true;
+  });
+
+  background.src = background.dataset.src;
+  background.play().catch(() => {});
+}

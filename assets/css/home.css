@@ -6,7 +6,6 @@
 .hero h1 { max-inline-size: 46rem; font-size: clamp(3.25rem, 2rem + 4.2vw, 6.15rem); line-height: .96; letter-spacing: -.023em; }
 .hero h1 em { color: #eddec8; }
 .hero__inner > p { max-inline-size: 27rem; margin-block: 1.55rem 1.75rem; color: var(--ivory); }
-.hero__motion { position: absolute; inset: auto var(--gutter) .9rem auto; min-block-size: 2.75rem; background: rgb(24 20 16 / .76); }
 .portfolio-feature .section-lead { margin-block-end: 1.3rem; }
 
 @media (max-width: 47.999rem) {
