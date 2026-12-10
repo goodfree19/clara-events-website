@@ -139,3 +139,192 @@
   .client-reviews__featured { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .client-reviews__archive { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.home-services {
+  background: var(--tint);
+}
+
+.home-services__lead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-block-end: clamp(1.4rem, 3vw, 2.5rem);
+  padding-block-end: clamp(1.45rem, 3.2vw, 2.75rem);
+  border-block-end: 1px solid var(--line);
+}
+
+.home-services__lead h2 em {
+  color: var(--gold-ink);
+}
+
+.home-services__cards {
+  display: grid;
+  gap: clamp(1.1rem, 2.5vw, 2rem);
+}
+
+.home-services__card-link {
+  display: grid;
+  min-inline-size: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--charcoal);
+  text-decoration: none;
+}
+
+.home-services__card-link:is(:hover, :focus-visible) {
+  border-color: var(--gold-ink);
+}
+
+.home-services__card {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  min-inline-size: 0;
+}
+
+.home-services__photo {
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.home-services__photo--venue {
+  object-position: center 47%;
+}
+
+.home-services__photo--styling {
+  object-position: center 54%;
+}
+
+.home-services__card > :not(img) {
+  margin-inline: clamp(1rem, 2vw, 1.55rem);
+}
+
+.home-services__card h3 {
+  margin-block: 1.05rem .55rem;
+  font-size: clamp(1.75rem, 1.34rem + 1vw, 2.45rem);
+}
+
+.home-services__card p {
+  color: var(--ink-soft);
+}
+
+.home-services__card .home-services__action {
+  margin-block: .9rem 1.15rem;
+  color: var(--olive);
+  font-size: var(--small);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--gold-ink);
+  text-underline-offset: .3em;
+}
+
+.home-services__card-link:is(:hover, :focus-visible) .home-services__action {
+  color: var(--gold-ink);
+}
+
+@media (min-width: 48rem) {
+  .home-services__cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @supports (grid-template-rows: subgrid) {
+    .home-services__cards {
+      row-gap: 0;
+    }
+
+    .home-services__card-link,
+    .home-services__card {
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+    }
+  }
+}
+
+.client-review__caption {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+}
+.client-review__attribution { min-inline-size: 0; }
+.client-review__portrait {
+  position: relative;
+  flex: none;
+  inline-size: 3.5rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--tint);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.client-reviews__featured .client-review__portrait { inline-size: clamp(3.65rem, 3.2rem + 1.2vw, 4.4rem); }
+.client-review__portrait img {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  inline-size: var(--review-photo-width);
+  max-inline-size: none;
+  block-size: auto;
+  transform: translate(var(--review-photo-position));
+}
+
+[data-portrait="john-ana"] {
+  --review-photo-width: 270.00%;
+  --review-photo-position: -27.78%, -39.44%;
+}
+[data-portrait="liam"] {
+  --review-photo-width: 317.65%;
+  --review-photo-position: -28.43%, -40.46%;
+}
+[data-portrait="hazel"] {
+  --review-photo-width: 291.89%;
+  --review-photo-position: -27.96%, -43.70%;
+}
+[data-portrait="janine"] {
+  --review-photo-width: 284.21%;
+  --review-photo-position: -30.37%, -40.28%;
+}
+[data-portrait="kristine"] {
+  --review-photo-width: 206.11%;
+  --review-photo-position: -30.28%, -46.11%;
+}
+[data-portrait="adrian-karla"] {
+  --review-photo-width: 378.95%;
+  --review-photo-position: -20.37%, -51.02%;
+}
+[data-portrait="prima-facie"] {
+  --review-photo-width: 426.88%;
+  --review-photo-position: -34.54%, -64.35%;
+}
+[data-portrait="tom"] {
+  --review-photo-width: 304.23%;
+  --review-photo-position: -25.46%, -42.87%;
+}
+[data-portrait="hydz"] {
+  --review-photo-width: 372.41%;
+  --review-photo-position: -25.37%, -27.04%;
+}
+[data-portrait="jayvee"] {
+  --review-photo-width: 342.86%;
+  --review-photo-position: -21.94%, -40.83%;
+}
+[data-portrait="rochel"] {
+  --review-photo-width: 245.45%;
+  --review-photo-position: -25.28%, -38.61%;
+}
+[data-portrait="bryan"] {
+  --review-photo-width: 308.57%;
+  --review-photo-position: -27.31%, -45.93%;
+}
+[data-portrait="coleen"] {
+  --review-photo-width: 276.92%;
+  --review-photo-position: -26.94%, -39.07%;
+}
+[data-portrait="llamas"] {
+  --review-photo-width: 240.00%;
+  --review-photo-position: -26.57%, -50.93%;
+}
+[data-portrait="mommy-anne"] {
+  --review-photo-width: 266.67%;
+  --review-photo-position: -27.04%, -39.17%;
+}
