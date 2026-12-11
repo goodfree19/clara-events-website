@@ -1,0 +1,58 @@
+.services-overview h2 {
+  text-wrap: balance;
+}
+
+.services-overview h2 em {
+  color: var(--gold-ink);
+}
+
+.services-overview__grid {
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.services-overview__card {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  min-inline-size: 0;
+  padding-block-end: 1rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.services-overview__card img {
+  aspect-ratio: 4 / 3;
+}
+
+.services-overview__venue {
+  object-position: center 75%;
+}
+
+.services-overview__card > :not(img) {
+  margin-inline: clamp(1rem, 2vw, 1.5rem);
+}
+
+.services-overview__card h3 {
+  font-size: clamp(1.75rem, 1.3rem + 1vw, 2.45rem);
+}
+
+.services-overview__card .text-link {
+  justify-self: start;
+  margin-block-start: .6rem;
+}
+
+@media (min-width: 48rem) {
+  .services-overview__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @supports (grid-template-rows: subgrid) {
+    .services-overview__grid {
+      row-gap: 0;
+    }
+
+    .services-overview__card {
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+    }
+  }
+}
