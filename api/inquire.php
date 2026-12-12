@@ -17,7 +17,8 @@ header('X-Robots-Tag: noindex');
 function respond(int $status, string $message, array $details = []): never
 {
     http_response_code($status);
-    if (str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') || ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
+    if (str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') || ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET'
+        || ($details['code'] ?? '') === 'captcha') {
         header('Content-Type: application/json; charset=utf-8');
         echo json_encode(['message' => $message] + $details, JSON_THROW_ON_ERROR);
         exit;
@@ -94,6 +95,7 @@ try {
     }
 
     $config = validateConfig($config);
+    $turnstile = turnstileConfig($config);
     $origin = $config['origin'];
     $test = loopbackTest($origin);
     $https = in_array(strtolower($_SERVER['HTTPS'] ?? ''), ['on', '1'], true)
@@ -130,6 +132,7 @@ try {
         respond(200, 'The event inquiry form is available.', [
             'available' => true,
             'form_token' => $token . '.' . signature($secret, 'form', "$address|$token"),
+            'turnstile_site_key' => $turnstile['site_key'],
         ]);
     }
     if (!allowSubmission($db, signature($secret, 'attempt', $rateAddress), $window, ATTEMPT_LIMIT)) {
@@ -152,6 +155,10 @@ try {
         respond(400, 'Please reload the inquiry page and try again.');
     }
     $requestId = strtolower(str_replace('-', '', $requestId));
+    $hostname = parse_url($origin, PHP_URL_HOST);
+    if (!verifyTurnstile($_POST['turnstile_token'] ?? null, $turnstile['secret_key'], $hostname)) {
+        respond(422, 'Please complete the security check and try again.', ['code' => 'captcha']);
+    }
     $payload = json_encode($values, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
     $fingerprint = signature($secret, 'inquiry', $payload);
     [$status, $reference] = storeInquiry($db, $requestId, $payload, $fingerprint, signature($secret, 'submitted', $rateAddress), $window);
@@ -162,6 +169,12 @@ try {
         rateLimited($window);
     }
     respond($status, "Your inquiry was received. Reference $reference.", ['stored' => true, 'reference' => $reference]);
+} catch (TurnstileUnavailable $error) {
+    error_log('Clara Events Turnstile verification unavailable.');
+    respond(503, $method === 'GET' ? $closed : 'The security check is temporarily unavailable. Please try again.', [
+        'available' => false,
+        'code' => 'captcha',
+    ]);
 } catch (Throwable $error) {
     error_log('Clara Events inquiry unavailable (' . get_class($error) . ').');
     respond(503, $method === 'GET' ? $closed : 'We couldn’t confirm receipt. Please try again or reach out through Facebook.', ['available' => false]);

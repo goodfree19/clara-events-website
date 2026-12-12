@@ -26,9 +26,9 @@
   <link rel="preload" href="/assets/fonts/cormorant-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css?v=cormorant">
   <link rel="stylesheet" href="/assets/css/site.css?v=footer-icons-map">
-  <link rel="stylesheet" href="/assets/css/contact.css">
+  <link rel="stylesheet" href="/assets/css/contact.css?v=turnstile">
   <script src="/assets/js/navigation.js" type="module"></script>
-  <script src="/assets/js/inquiry.js" type="module"></script>
+  <script src="/assets/js/inquiry.js?v=turnstile" type="module"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://claraphotographyandevents.com/#clara-events","name":"Clara Photography & Events","alternateName":"Clara Events","url":"https://claraphotographyandevents.com/","logo":{"@type":"ImageObject","url":"https://claraphotographyandevents.com/assets/images/logo/clara-transparent-logo.webp","width":448,"height":230},"email":"claraphotographybicol@gmail.com","telephone":"+63 919 464 0969","sameAs":["https://www.facebook.com/claraevents/","https://www.instagram.com/weddingplannerbicol"],"location":[{"@type":"Place","name":"Legazpi office","address":{"@type":"PostalAddress","streetAddress":"No. 3 Brgy. 18, Rizal Avenue, Cabangan","addressLocality":"Legazpi City","addressRegion":"Albay","addressCountry":"PH"}},{"@type":"Place","name":"Naga office","address":{"@type":"PostalAddress","streetAddress":"MMCN Bldg., 2nd Floor, Door 2, Panganiban Drive","addressLocality":"Naga City","addressRegion":"Camarines Sur","addressCountry":"PH"}}]},{"@type":"WebSite","@id":"https://claraphotographyandevents.com/#website","url":"https://claraphotographyandevents.com/","name":"Clara Photography & Events","alternateName":"Clara Events","publisher":{"@id":"https://claraphotographyandevents.com/#clara-events"},"inLanguage":"en"},{"@type":"ContactPage","@id":"https://claraphotographyandevents.com/contact/#webpage","url":"https://claraphotographyandevents.com/contact/","name":"Contact Clara Photography & Events | Legazpi & Naga","description":"Ask about wedding packages, event planning or photography. Send an inquiry or contact the Clara Events team in Legazpi or Naga.","isPartOf":{"@id":"https://claraphotographyandevents.com/#website"},"inLanguage":"en","breadcrumb":{"@id":"https://claraphotographyandevents.com/contact/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://claraphotographyandevents.com/contact/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://claraphotographyandevents.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://claraphotographyandevents.com/contact/"}]}]}</script>
 </head>
 <body>
@@ -94,8 +94,10 @@
   </div></div>
       <div class="form-trap" hidden><label for="company_website">Leave this field empty</label><input id="company_website" type="text" name="company_website" autocomplete="off" tabindex="-1"></div>
       <p class="form-note">Your details are used to respond to your inquiry. <a href="/privacy-policy/">Privacy Policy</a>.</p>
+      <div class="inquiry-verification" role="group" aria-label="Security verification" tabindex="-1" data-turnstile hidden></div>
       <button class="button button--solid" type="submit" disabled>Send Inquiry</button>
       <p class="form-status" role="status" aria-atomic="true"></p>
+      <p class="form-note" data-inquiry-fallback hidden><a href="mailto:claraphotographybicol@gmail.com">Email Clara Events instead</a></p>
       <noscript><p class="form-note">Enable JavaScript to send the form, or use the contact links on this page.</p></noscript>
     </form>
   </section>

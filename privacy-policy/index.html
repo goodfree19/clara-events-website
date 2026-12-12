@@ -51,6 +51,7 @@
     <p>The inquiry form asks for your name and email and lets you add a phone number, event details and a message. Leave out payment details and other sensitive information.</p>
     <h2>How the form works</h2>
     <p>When you submit an inquiry, PHP processes the form and stores your details in a private MySQL database. The website also sends your submitted details to the Clara Events team mailbox through an authenticated email service so the team can respond. The form uses a short-lived record derived from your network address to limit spam.</p>
+    <p>The form uses Cloudflare Turnstile to check for automated submissions. Cloudflare processes browser and device signals for this check. The verification request does not include your name, contact details or event message. <a href="https://www.cloudflare.com/turnstile-privacy-policy/">Cloudflare Turnstile privacy information</a></p>
     
     
     <h2>Cookies and external links</h2>

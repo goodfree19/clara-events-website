@@ -2,16 +2,30 @@ const form = document.querySelector("[data-inquiry]");
 const fields = [...form.querySelectorAll(".field input, .field textarea")];
 const status = form.querySelector(".form-status");
 const send = form.querySelector('button[type="submit"]');
+const verification = form.querySelector("[data-turnstile]");
+const fallback = form.querySelector("[data-inquiry-fallback]");
 const unavailable = "The inquiry form is unavailable right now. Try again or contact Clara Events directly.";
+const verificationFailed = "Security verification is unavailable right now. Try again or email Clara Events.";
+const verificationRequired = "Complete the security verification, then select Send Inquiry again.";
 const minimumTokenAge = 2000;
 const maximumTokenAge = 119 * 60 * 1000;
 let lastAttempt;
 let readyToken;
 let readinessRequest;
+let turnstileLoad;
+let challenge;
 
-function showStatus(message, state) {
+function showStatus(message, state, { offerContact = false, verificationStatus = false } = {}) {
   status.textContent = message;
   status.dataset.state = state;
+  status.toggleAttribute("data-verification-status", verificationStatus);
+  fallback.hidden = !offerContact;
+}
+
+function showVerificationFailure() {
+  if (!send.disabled && (!status.textContent || status.hasAttribute("data-verification-status"))) {
+    showStatus(verificationFailed, "error", { offerContact: true, verificationStatus: true });
+  }
 }
 
 function showError(field, message = "") {
@@ -56,10 +70,11 @@ function getReadyToken() {
     return Promise.resolve(readyToken);
   }
   readinessRequest ??= requestJson().then(({ response, result }) => {
-    if (!response.ok || result.available !== true || typeof result.form_token !== "string" || !result.form_token) {
+    if (!response.ok || result.available !== true || typeof result.form_token !== "string" || !result.form_token
+      || typeof result.turnstile_site_key !== "string" || !result.turnstile_site_key.trim()) {
       return null;
     }
-    readyToken = { value: result.form_token, receivedAt: performance.now() };
+    readyToken = { value: result.form_token, siteKey: result.turnstile_site_key, receivedAt: performance.now() };
     return readyToken;
   }).catch(() => null).finally(() => {
     readinessRequest = undefined;
@@ -67,13 +82,137 @@ function getReadyToken() {
   return readinessRequest;
 }
 
+function loadTurnstile() {
+  turnstileLoad ??= new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    const timeout = setTimeout(fail, 12000);
+
+    function fail() {
+      clearTimeout(timeout);
+      script.onload = null;
+      script.onerror = null;
+      script.remove();
+      reject(new Error("Could not load security verification"));
+    }
+
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.async = true;
+    script.onerror = fail;
+    script.onload = () => {
+      const provider = globalThis.turnstile;
+      if (typeof provider?.render !== "function" || typeof provider.ready !== "function") return fail();
+      provider.ready(() => {
+        clearTimeout(timeout);
+        resolve(provider);
+      });
+    };
+    document.head.append(script);
+  }).catch(error => {
+    turnstileLoad = undefined;
+    throw error;
+  });
+  return turnstileLoad;
+}
+
+function verificationSize() {
+  return verification.clientWidth < 300 ? "compact" : "flexible";
+}
+
+function resizeVerification() {
+  if (challenge && !send.disabled && challenge.size !== verificationSize()) {
+    prepareVerification(challenge.siteKey).catch(showVerificationFailure);
+  }
+}
+
+async function prepareVerification(siteKey) {
+  const provider = await loadTurnstile();
+  verification.hidden = false;
+  const size = verificationSize();
+  if (challenge?.siteKey === siteKey && challenge.size === size) return challenge;
+
+  if (challenge) {
+    const { id } = challenge;
+    challenge = undefined;
+    provider.remove(id);
+  }
+  const widget = { provider, siteKey, size };
+  challenge = widget;
+
+  function fail() {
+    if (challenge !== widget) return;
+    widget.token = undefined;
+    widget.failed = true;
+    showVerificationFailure();
+  }
+
+  try {
+    widget.id = provider.render(verification, {
+      sitekey: siteKey,
+      action: "clara-inquiry",
+      size,
+      "response-field": false,
+      callback(token) {
+        if (challenge !== widget) return;
+        widget.token = token;
+        widget.failed = false;
+        if (status.hasAttribute("data-verification-status")) showStatus("", "");
+      },
+      "expired-callback"() {
+        widget.token = undefined;
+      },
+      "timeout-callback": fail,
+      "error-callback": fail,
+      "unsupported-callback": fail,
+    });
+    if (!widget.id) throw new Error("Could not render security verification");
+    return widget;
+  } catch (error) {
+    challenge = undefined;
+    verification.hidden = true;
+    throw error;
+  }
+}
+
+function resetVerification(widget) {
+  widget.token = undefined;
+  widget.failed = false;
+  try {
+    widget.provider.reset(widget.id);
+  } catch {
+    widget.failed = true;
+  }
+}
+
 async function postWithToken(body) {
   const token = await getReadyToken();
-  if (!token) return null;
+  if (!token) {
+    showStatus(unavailable, "error", { offerContact: true });
+    return null;
+  }
+  const widget = await prepareVerification(token.siteKey).catch(() => null);
+  if (!widget) {
+    showStatus(verificationFailed, "error", { offerContact: true, verificationStatus: true });
+    return null;
+  }
   const wait = minimumTokenAge - (performance.now() - token.receivedAt);
   if (wait > 0) await new Promise(resolve => setTimeout(resolve, Math.ceil(wait)));
+  if (widget.failed) {
+    resetVerification(widget);
+    showStatus(verificationFailed, "error", { offerContact: true, verificationStatus: true });
+    return null;
+  }
+  if (!widget.token) {
+    showStatus(verificationRequired, "error", { verificationStatus: true });
+    verification.focus();
+    return null;
+  }
   body.set("form_token", token.value);
-  return requestJson({ method: "POST", body });
+  body.set("turnstile_token", widget.token);
+  try {
+    return await requestJson({ method: "POST", body });
+  } finally {
+    resetVerification(widget);
+  }
 }
 
 for (const field of fields) {
@@ -111,10 +250,7 @@ form.addEventListener("submit", async (event) => {
       readyToken = undefined;
       reply = await postWithToken(body);
     }
-    if (!reply) {
-      showStatus(unavailable, "error");
-      return;
-    }
+    if (!reply) return;
     const { response, result } = reply;
     if (response.ok && result.stored === true && typeof result.reference === "string" && result.reference) {
       if (new URLSearchParams(new FormData(form)).toString() === values) form.reset();
@@ -127,19 +263,27 @@ form.addEventListener("submit", async (event) => {
       for (const field of invalid) showError(field, result.fields[field.name]);
       invalid[0]?.focus();
     }
-    showStatus(typeof result.message === "string" && result.message
+    if (result.code === "captcha" && response.status === 422) verification.focus();
+    const message = typeof result.message === "string" && result.message
       ? result.message
-      : "We couldn’t confirm receipt. Please try again or contact Clara Events directly.", "error");
+      : "We couldn’t confirm receipt. Please try again or contact Clara Events directly.";
+    showStatus(message, "error", { offerContact: result.code === "captcha" });
   } catch {
     showStatus("We couldn’t confirm receipt. Please try again or contact Clara Events directly.", "error");
   } finally {
     send.disabled = false;
     send.textContent = "Send Inquiry";
+    resizeVerification();
   }
 });
+
+new ResizeObserver(resizeVerification).observe(verification);
 
 form.noValidate = true;
 send.disabled = false;
 getReadyToken().then(token => {
-  if (!token && !status.textContent) showStatus(unavailable, "error");
+  if (token) return prepareVerification(token.siteKey);
+  if (!status.textContent) showStatus(unavailable, "error", { offerContact: true });
+}).catch(() => {
+  showVerificationFailure();
 });

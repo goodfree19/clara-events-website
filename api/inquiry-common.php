@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Clara\Inquiries;
 
 use DateTimeImmutable;
+use JsonException;
 use PDO;
 use PHPMailer\PHPMailer\PHPMailer;
 use RuntimeException;
@@ -13,6 +14,7 @@ const NEWS_EMAIL = 'claraphotographybicol@gmail.com';
 const TOKEN_LIFETIME = 7200;
 const ATTEMPT_LIMIT = 40;
 const SUBMISSION_LIMIT = 5;
+const TURNSTILE_ACTION = 'clara-inquiry';
 
 if (pathKey((string) realpath($_SERVER['SCRIPT_FILENAME'] ?? '')) === pathKey(__FILE__)) {
     http_response_code(404);
@@ -112,6 +114,75 @@ function nonEmpty(mixed $value): bool
 function validPort(mixed $port): bool
 {
     return is_int($port) && $port >= 1 && $port <= 65535;
+}
+
+class TurnstileUnavailable extends RuntimeException
+{
+}
+
+function turnstileConfig(array $config): array
+{
+    $settings = $config['turnstile'] ?? null;
+    if (!extension_loaded('curl') || !is_array($settings)) {
+        throw new TurnstileUnavailable('Turnstile is not configured.');
+    }
+    foreach (['site_key', 'secret_key'] as $field) {
+        $key = $settings[$field] ?? null;
+        if (!is_string($key) || preg_match('/\A[A-Za-z0-9_-]{16,256}\z/D', $key) !== 1
+            || preg_match('/\A[1-3]x0{20,}[A-Z]{2}\z/D', $key) === 1) {
+            throw new TurnstileUnavailable('Production Turnstile keys are required.');
+        }
+    }
+    return $settings;
+}
+
+function verifyTurnstile(mixed $token, string $secret, string $hostname): bool
+{
+    if (!is_string($token) || strlen($token) > 2048 || trim($token) === '') {
+        return false;
+    }
+
+    $request = curl_init('https://challenges.cloudflare.com/turnstile/v0/siteverify');
+    if ($request === false || !curl_setopt_array($request, [
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => http_build_query(['secret' => $secret, 'response' => $token], '', '&', PHP_QUERY_RFC3986),
+        CURLOPT_HTTPHEADER => ['Accept: application/json', 'Content-Type: application/x-www-form-urlencoded'],
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_CONNECTTIMEOUT_MS => 2000,
+        CURLOPT_TIMEOUT_MS => 5000,
+        CURLOPT_SSL_VERIFYPEER => true,
+        CURLOPT_SSL_VERIFYHOST => 2,
+    ])) {
+        throw new TurnstileUnavailable('Siteverify could not start.');
+    }
+
+    $body = curl_exec($request);
+    if (!is_string($body) || strlen($body) > 16384 || curl_getinfo($request, CURLINFO_RESPONSE_CODE) !== 200) {
+        throw new TurnstileUnavailable('Siteverify returned no usable response.');
+    }
+    try {
+        $result = json_decode($body, true, 16, JSON_THROW_ON_ERROR);
+    } catch (JsonException $error) {
+        throw new TurnstileUnavailable('Siteverify returned invalid JSON.', 0, $error);
+    }
+    if (!is_array($result) || !is_bool($result['success'] ?? null)) {
+        throw new TurnstileUnavailable('Siteverify returned an invalid status.');
+    }
+    if ($result['success']) {
+        return ($result['hostname'] ?? null) === $hostname && ($result['action'] ?? null) === TURNSTILE_ACTION;
+    }
+
+    $errors = $result['error-codes'] ?? null;
+    if (!is_array($errors) || $errors === []) {
+        throw new TurnstileUnavailable('Siteverify returned no error details.');
+    }
+    foreach ($errors as $error) {
+        if (!in_array($error, ['missing-input-response', 'invalid-input-response', 'timeout-or-duplicate'], true)) {
+            throw new TurnstileUnavailable('Siteverify could not verify the challenge.');
+        }
+    }
+    return false;
 }
 
 function database(array $config): PDO

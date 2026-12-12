@@ -16,6 +16,7 @@
 .field [aria-invalid="true"] { border-color: var(--error); }
 .field-error { margin-block-start: .25rem; color: var(--error); font-size: var(--small); }
 .form-note { margin-block: 1rem; font-size: var(--small); color: var(--ink-soft); }
+.inquiry-verification { margin-block-end: 1rem; }
 .form-status:not(:empty) { margin-block-start: .8rem; padding: .65rem .85rem; border-inline-start: 3px solid currentColor; }
 .form-status[data-state="error"] { color: var(--error); }
 .form-status[data-state="success"] { color: var(--olive); }
