@@ -85,26 +85,29 @@ function getReadyToken() {
 function loadTurnstile() {
   turnstileLoad ??= new Promise((resolve, reject) => {
     const script = document.createElement("script");
+    const callbackName = "claraTurnstileLoaded";
     const timeout = setTimeout(fail, 12000);
 
-    function fail() {
+    function cleanup() {
       clearTimeout(timeout);
-      script.onload = null;
       script.onerror = null;
+      delete globalThis[callbackName];
+    }
+
+    function fail() {
+      cleanup();
       script.remove();
       reject(new Error("Could not load security verification"));
     }
 
-    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.src = `https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=${callbackName}`;
     script.async = true;
     script.onerror = fail;
-    script.onload = () => {
+    globalThis[callbackName] = () => {
       const provider = globalThis.turnstile;
-      if (typeof provider?.render !== "function" || typeof provider.ready !== "function") return fail();
-      provider.ready(() => {
-        clearTimeout(timeout);
-        resolve(provider);
-      });
+      if (typeof provider?.render !== "function") return fail();
+      cleanup();
+      resolve(provider);
     };
     document.head.append(script);
   }).catch(error => {
