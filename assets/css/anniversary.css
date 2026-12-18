@@ -1,0 +1,72 @@
+.anniversary {
+  background: var(--charcoal);
+  color: var(--ivory);
+}
+
+.anniversary__layout {
+  display: grid;
+  gap: clamp(2rem, 6vw, 5.5rem);
+  max-inline-size: 62rem;
+}
+
+.anniversary__profile {
+  max-inline-size: 16rem;
+}
+
+.anniversary__portrait {
+  position: relative;
+  aspect-ratio: 217 / 212;
+  overflow: hidden;
+  outline: 1px solid var(--champagne);
+}
+
+/* Frame the portrait within the supplied anniversary artwork. */
+.anniversary__portrait img {
+  position: absolute;
+  inline-size: calc(100% * 368 / 217);
+  max-inline-size: none;
+  inset-inline-start: calc(-100% * 40 / 217);
+  inset-block-start: calc(-100% * 34 / 212);
+}
+
+.anniversary__milestone {
+  margin-block-start: 1.65rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--champagne);
+}
+
+.anniversary__milestone strong {
+  display: block;
+  font: 500 clamp(1.5rem, 1.25rem + 1vw, 2.15rem)/1.15 var(--font-display);
+}
+
+.anniversary__milestone p + p,
+.anniversary__signature span,
+.anniversary .eyebrow,
+.anniversary h2 em {
+  color: var(--champagne);
+}
+
+.anniversary__milestone p + p {
+  margin-block-start: .75rem;
+}
+
+.anniversary h2 {
+  text-wrap: balance;
+}
+
+.anniversary blockquote {
+  max-inline-size: 60ch;
+  margin: 1.35rem 0 1.5rem;
+}
+
+.anniversary blockquote p + p {
+  margin-block-start: .8rem;
+}
+
+@media (min-width: 48rem) {
+  .anniversary__layout {
+    grid-template-columns: minmax(13rem, 16rem) minmax(0, 1fr);
+    align-items: start;
+  }
+}
