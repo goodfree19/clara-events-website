@@ -40,10 +40,27 @@
   gap: 1rem;
 }
 .wedding-package {
-  padding: clamp(1.2rem, 2.3vw, 1.9rem);
+  --package-padding: clamp(1.2rem, 2.3vw, 1.9rem);
   background: var(--package-paper);
   color: var(--charcoal);
 }
+.wedding-package__flyer {
+  display: block;
+  color: var(--gold-ink);
+  font-size: var(--small);
+  font-weight: 700;
+}
+.wedding-package__flyer img { inline-size: 100%; }
+.wedding-package__flyer span {
+  display: flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding: .4rem var(--package-padding);
+  border-block-end: 1px solid var(--line);
+}
+.wedding-package__flyer:hover { color: var(--charcoal); }
+.wedding-packages .wedding-package__flyer:focus-visible { outline-color: var(--focus); outline-offset: -3px; }
+.wedding-package__body { padding: var(--package-padding); }
 .wedding-package h3 { font-size: clamp(1.9rem, 1.52rem + .8vw, 2.5rem); }
 .wedding-package__price {
   margin-block-start: .45rem;
